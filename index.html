@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PARFUMS | عالم العطور</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --gold: #d6ad60;
+  --black: #090909;
+  --card: #151515;
+  --muted: #aaa;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--black);
+  color: white;
+  font-family: 'Cairo', sans-serif;
+}
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 7%; border-bottom: 1px solid #292929;
+  position: sticky; top: 0; background: #090909ee; z-index: 10;
+}
+.logo { color: var(--gold); font-size: 27px; font-weight: 800; letter-spacing: 3px; }
+nav { display: flex; gap: 24px; align-items: center; }
+nav a { color: white; text-decoration: none; font-size: 14px; }
+nav a:hover { color: var(--gold); }
+.cart-btn {
+  background: var(--gold); color: #111; border: 0;
+  padding: 9px 17px; border-radius: 5px; cursor: pointer; font-weight: bold;
+}
+.hero {
+  min-height: 470px; display: flex; align-items: center;
+  padding: 65px 9%;
+  background: linear-gradient(90deg,#090909 15%,#090909b5 65%,#09090955),
+  url('https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1400') center/cover;
+}
+.hero-content { max-width: 550px; }
+.hero h1 { font-size: clamp(35px,6vw,65px); line-height: 1.4; }
+.hero h1 span { color: var(--gold); }
+.hero p { color: #ddd; margin: 15px 0 25px; line-height: 2; }
+.gold-btn {
+  display: inline-block; background: var(--gold); color: #111;
+  padding: 12px 28px; border-radius: 4px; text-decoration: none;
+  font-weight: bold; border: 0; cursor: pointer;
+}
+section { padding: 65px 7%; }
+.section-title { text-align: center; margin-bottom: 35px; }
+.section-title h2 { color: var(--gold); font-size: 30px; }
+.section-title p { color: var(--muted); margin-top: 7px; }
+.tools { display: flex; gap: 12px; margin-bottom: 25px; flex-wrap: wrap; }
+.tools input, .tools select {
+  background: #171717; color: white; border: 1px solid #444;
+  padding: 12px; border-radius: 5px; font-family: inherit;
+}
+.tools input { flex: 1; min-width: 180px; }
+.products {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+}
+.product {
+  background: var(--card); border: 1px solid #292929;
+  border-radius: 9px; overflow: hidden; transition: .3s;
+}
+.product:hover { transform: translateY(-6px); border-color: var(--gold); }
+.product img { width: 100%; height: 245px; object-fit: cover; background: #222; }
+.product-info { padding: 17px; }
+.product-info h3 { font-size: 19px; }
+.product-info p { color: #aaa; font-size: 13px; margin: 5px 0 12px; }
+.price { color: var(--gold); font-weight: bold; font-size: 19px; margin-bottom: 13px; }
+.add {
+  width: 100%; padding: 10px; border: 1px solid var(--gold);
+  background: transparent; color: var(--gold); border-radius: 5px;
+  cursor: pointer; font-family: inherit;
+}
+.add:hover { background: var(--gold); color: black; }
+.about { background: #111; text-align: center; line-height: 2.2; }
+.about p { max-width: 700px; margin: auto; color: #bbb; }
+footer { text-align: center; padding: 28px; color: #999; border-top: 1px solid #292929; }
+footer span { color: var(--gold); }
+.modal {
+  display: none; position: fixed; inset: 0; background: #000c;
+  z-index: 20; justify-content: center; align-items: center; padding: 15px;
+}
+.modal-content {
+  background: #171717; border: 1px solid var(--gold);
+  padding: 25px; border-radius: 9px; width: 100%; max-width: 480px;
+  max-height: 85vh; overflow: auto;
+}
+.modal-content h2 { color: var(--gold); margin-bottom: 15px; }
+.cart-item { display: flex; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid #333; }
+.cart-item button { background: none; color: #ff7777; border: 0; cursor: pointer; }
+.total { margin: 18px 0; color: var(--gold); font-size: 20px; font-weight: bold; }
+.close { float: left; cursor: pointer; color: white; font-size: 23px; }
+.checkout { width: 100%; margin-top: 12px; }
+@media(max-width:650px) {
+  header { padding: 14px 5%; }
+  nav { gap: 10px; }
+  nav a { display: none; }
+  .hero { min-height: 400px; padding: 45px 7%; }
+  section { padding: 45px 5%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">PARFUMS.</div>
+  <nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#products">العطور</a>
+    <a href="#about">من نحن</a>
+    <button class="cart-btn" onclick="openCart()">السلة 🛒 (<span id="count">0</span>)</button>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>اكتشف عطرك،<br><span>واصنع حضورك</span></h1>
+    <p>عالم من الروائح الفاخرة التي تعبّر عن شخصيتك وتترك انطباعًا لا يُنسى.</p>
+    <a href="#products" class="gold-btn">اكتشف مجموعتنا</a>
+  </div>
+</section>
+
+<section id="products">
+  <div class="section-title">
+    <h2>مجموعتنا المميزة</h2>
+    <p>اختر عطرك المفضل من تشكيلتنا</p>
+  </div>
+  <div class="tools">
+    <input id="search" type="search" placeholder="ابحث عن عطر..." oninput="renderProducts()">
+    <select id="category" onchange="renderProducts()">
+      <option value="all">جميع العطور</option>
+      <option value="men">رجالي</option>
+      <option value="women">نسائي</option>
+      <option value="unisex">للجنسين</option>
+    </select>
+  </div>
+  <div class="products" id="products-list"></div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-title"><h2>من نحن</h2></div>
+  <p>مرحبًا بك في PARFUMS، وجهتك لاكتشاف عالم العطور. نهدف إلى تقديم تجربة تسوق سهلة وأنيقة، لتجد العطر الذي يناسب ذوقك وشخصيتك.</p>
+</section>
+</main>
+
+<footer>
+  <p>© 2026 <span>PARFUMS</span> - جميع الحقوق محفوظة</p>
+</footer>
+
+<div class="modal" id="cart-modal" onclick="if(event.target===this)closeCart()">
+  <div class="modal-content">
+    <span class="close" onclick="closeCart()">×</span>
+    <h2>سلة المشتريات 🛒</h2>
+    <div id="cart-items"></div>
+    <div class="total" id="total">المجموع: 0 DA</div>
+    <button class="gold-btn checkout" onclick="checkout()">اطلب عبر واتساب</button>
+  </div>
+</div>
+
+<script>
+const WHATSAPP_NUMBER = "213XXXXXXXXX"; // ضع رقم واتساب المتجر هنا
+
+const products = [
+  {id:1,name:"عطر Sauvage",category:"men",price:8500,desc:"عطر رجالي أنيق",img:"https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600"},
+  {id:2,name:"عطر Black Opium",category:"women",price:9200,desc:"رائحة نسائية مميزة",img:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=600"},
+  {id:3,name:"عطر Oud",category:"unisex",price:11000,desc:"نفحات عود فاخرة",img:"https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600"},
+  {id:4,name:"عطر Bleu",category:"men",price:7800,desc:"انتعاش وأناقة",img:"https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=600"},
+  {id:5,name:"عطر Rose",category:"women",price:7500,desc:"نفحات زهرية ناعمة",img:"https://images.unsplash.com/photo-1590736969955-71cc94901144?w=600"},
+  {id:6,name:"عطر Signature",category:"unisex",price:12500,desc:"رائحة خاصة ومميزة",img:"https://images.unsplash.com/photo-1595535373192-fc8935bacd89?w=600"}
+];
+
+let cart = [];
+
+function renderProducts() {
+  const search = document.getElementById("search").value.toLowerCase();
+  const category = document.getElementById("category").value;
+  const filtered = products.filter(p =>
+    p.name.toLowerCase().includes(search) &&
+    (category === "all" || p.category === category)
+  );
+  document.getElementById("products-list").innerHTML = filtered.length ?
+    filtered.map(p => `
+      <article class="product">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        <div class="product-info">
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+          <div class="price">${p.price.toLocaleString("fr-FR")} DA</div>
+          <button class="add" onclick="addToCart(${p.id})">أضف إلى السلة</button>
+        </div>
+      </article>`).join("") :
+    "<p>لم يتم العثور على عطور.</p>";
+}
+
+function addToCart(id) {
+  const item = cart.find(x => x.id === id);
+  if(item) item.qty++;
+  else cart.push({...products.find(p => p.id === id),qty:1});
+  updateCart();
+}
+
+function updateCart() {
+  document.getElementById("count").textContent =
+    cart.reduce((s,p)=>s+p.qty,0);
+  document.getElementById("cart-items").innerHTML = cart.length ?
+    cart.map(p=>`
+      <div class="cart-item">
+        <div>${p.name}<br><small>${p.price.toLocaleString("fr-FR")} DA × ${p.qty}</small></div>
+        <button onclick="removeItem(${p.id})">حذف</button>
+      </div>`).join("") : "السلة فارغة حاليًا.";
+  const total = cart.reduce((s,p)=>s+p.price*p.qty,0);
+  document.getElementById("total").textContent =
+    "المجموع: " + total.toLocaleString("fr-FR") + " DA";
+}
+
+function removeItem(id) {
+  cart = cart.filter(p=>p.id!==id);
+  updateCart();
+}
+function openCart() {
+  updateCart();
+  document.getElementById("cart-modal").style.display="flex";
+}
+function closeCart() {
+  document.getElementById("cart-modal").style.display="none";
+}
+function checkout() {
+  if(!cart.length) return alert("أضف عطرًا إلى السلة أولًا.");
+  if(WHATSAPP_NUMBER.includes("X")) return alert("أضف رقم واتساب المتجر في الكود أولًا.");
+  let message = "السلام عليكم، أريد طلب:\n";
+  cart.forEach(p=>message += `${p.name} × ${p.qty} = ${p.price*p.qty} DA\n`);
+  message += "المجموع: " + cart.reduce((s,p)=>s+p.price*p.qty,0) + " DA";
+  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank");
+}
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
